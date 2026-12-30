@@ -3,7 +3,7 @@
 [한국어](README.ko.md)
 
 Real-time subtitles and translation for video calls (Zoom, Google Meet, Teams…) on your Mac.
-Built for people who join job interviews and meetings in a language they're still learning.
+Built for people who join meetings and calls in a language they're still learning.
 
 **Everything runs on your Mac.** No cloud APIs, no accounts, and nothing you hear leaves your computer.
 
@@ -12,13 +12,12 @@ Zoom / Meet / Teams audio ─▶ audiotap (ScreenCaptureKit, no virtual audio dr
                           ─▶ sentence splitting (energy VAD)
                           ─▶ parakeet-mlx        speech → text   (~0.1s)
                           ─▶ Ollama gemma3:4b    text → your language (~1s)
-                          ─▶ floating subtitle window, hidden from screen sharing
+                          ─▶ floating subtitle window
 ```
 
 - **No BlackHole or virtual audio device.** System audio is captured directly.
 - **Your microphone is never recorded**, so only the other side gets subtitles.
 - The original text appears **while they're still speaking** (gray). The translation follows about 1 second after each sentence (white).
-- **The window is invisible to screen sharing and recording**, so you can share your screen safely.
 - A transcript of every call is saved to `transcripts/` for review afterwards.
 
 ## Requirements
@@ -70,9 +69,9 @@ You can set defaults with environment variables: `export SUBS_TO=ja SUBS_FROM=en
 
 ### Before a call
 
-1. Fill in `context.txt` with the company, role, names, and key terms. This noticeably improves translation of jargon.
+1. Fill in `context.txt` with the topic, names, and key terms. This noticeably improves translation of jargon.
 2. Start it **5 minutes early**. Models take a moment to load into memory.
-3. Do a quick test with a YouTube interview video.
+3. Do a quick test with any YouTube video of someone talking.
 
 ### Options
 
@@ -115,11 +114,11 @@ Fanless Macs (MacBook Air) also slow down under sustained heavy load, so close b
   - VAD splits speech into sentences.
   - parakeet-mlx transcribes them on the GPU.
   - Ollama translates, using the last few sentences as context.
-  - A PyObjC floating panel shows the result. It uses `NSWindowSharingNone`, so screen sharing can't capture it.
+  - A PyObjC floating panel shows the result.
 
 ## A note on use
 
-Some companies don't allow AI tools during interviews. Check the rules for your interview. This tool only translates what you hear. It doesn't generate answers.
+Some meetings and calls don't allow AI tools or transcripts. Check the rules first, and let the other people know when needed. This tool only transcribes and translates what you hear. It doesn't generate answers.
 
 ## License
 
